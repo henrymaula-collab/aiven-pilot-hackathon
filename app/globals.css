@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ── Aiven design-system tokens (verified against aquarium.aiven.io) ────────
+ * Primary brand: Aiven Green 400 #5FFA74 (consumer / marketing surfaces).
+ * Console accent: Teal 400 #2ED0CD (per Aquarium: "In our customer interface,
+ * Teal takes the lead to support a clear, intuitive console experience.")
+ * Surface base #05080f matches Aquarium's own dark header.
+ * ─────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces (dark-first per Aquarium "Brand Colors" page) */
+  --aiven-bg: #05080f;
+  --aiven-surface: #16181d;
+  --aiven-surface-2: #1c1f26;
+  --aiven-surface-hover: #22252d;
+
+  /* Borders */
+  --aiven-border: #2a2d36;
+  --aiven-border-strong: #3a3d48;
+
+  /* Text — Aiven grey scale */
+  --aiven-text: #ffffff;
+  --aiven-text-muted: #b4b4bb;
+  --aiven-text-faint: #9696a0;
+  --aiven-text-dim: #787885;
+  --aiven-text-low: #5a5b6a;
+  --aiven-text-disabled: #4a4b57;
+
+  /* Console accent — Aiven Teal 400 (#2ED0CD) verified */
+  --aiven-accent: #2ed0cd;
+  --aiven-accent-hover: #75e6e4;       /* Teal 300 */
+  --aiven-accent-dim: #1bb2b0;         /* Teal 500 */
+  --aiven-accent-soft: rgba(46, 208, 205, 0.12);
+  --aiven-accent-border: rgba(46, 208, 205, 0.30);
+
+  /* Aiven Green — primary brand (used for "live" pulse / success badge) */
+  --aiven-green: #5ffa74;              /* Aiven Green 400 */
+  --aiven-green-soft: rgba(95, 250, 116, 0.16);
+
+  /* Semantic */
+  --aiven-success: #1fdc6f;            /* Aiven Green 500 */
+  --aiven-success-soft: rgba(31, 220, 111, 0.16);
+  --aiven-info: #02a8f3;
+  --aiven-info-soft: rgba(2, 168, 243, 0.16);
+  --aiven-warning: #ffb300;
+  --aiven-error: #e70000;
+
+  /* Elevation — Aiven 4dp / 8dp */
+  --aiven-elev-4dp: 0px 4px 8px rgba(0, 0, 0, 0.32), 0px 2px 4px rgba(0, 0, 0, 0.24);
+  --aiven-elev-8dp: 0px 8px 16px rgba(0, 0, 0, 0.36), 0px 4px 8px rgba(0, 0, 0, 0.24);
+}
+
+@theme inline {
+  --color-background: var(--aiven-bg);
+  --color-foreground: var(--aiven-text);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+html, body {
+  background: var(--aiven-bg);
+  color: var(--aiven-text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2d36; border-radius: 9999px; border: 2px solid var(--aiven-bg); }
+::-webkit-scrollbar-thumb:hover { background: #3a3d48; }
+
+@keyframes scan-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.scan-row { animation: scan-in 0.25s ease-out forwards; }
+
+@keyframes aiven-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+.aiven-pulse { animation: aiven-pulse 1.6s ease-in-out infinite; }
+
+.aiven-focus:focus-visible {
+  outline: 2px solid var(--aiven-accent);
+  outline-offset: 2px;
+}
